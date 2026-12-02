@@ -56,7 +56,13 @@ The app ships its own copies of Mermaid and svg-pan-zoom, so it works without an
 | Linux (any) | [`shypermaid-0.2.4-x86_64.AppImage`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.4/shypermaid-0.2.4-x86_64.AppImage) |
 | Linux (Debian, Ubuntu) | [`shypermaid_0.2.4_amd64.deb`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.4/shypermaid_0.2.4_amd64.deb) |
 
-The installers are not signed yet, so your system warns you the first time you open the app. See [Build the Desktop App](https://mjfrigaard.github.io/shypermaid/user-guide/01.02-how-to-desktop-app.html) for how to open it anyway, how to remove the app and its settings, and how to build an installer yourself.
+The installers are not signed, so your system warns you the first time you open each new version:
+
+- macOS ("shypermaid.app" Not Opened): click Done, open System Settings, Privacy & Security, click Open Anyway next to the `shypermaid` message, enter your password, and click Open Anyway again. Or run `xattr -dr com.apple.quarantine /Applications/shypermaid.app` in Terminal.
+- Windows (SmartScreen): click More info, then Run anyway.
+- Linux (`.AppImage`): make the file executable with `chmod +x` and run it.
+
+See [Build the Desktop App](https://mjfrigaard.github.io/shypermaid/user-guide/01.02-how-to-desktop-app.html) for how to remove the app and its settings, and how to build an installer yourself.
 
 ## Use the modules in another app
 
