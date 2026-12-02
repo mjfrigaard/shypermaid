@@ -116,9 +116,18 @@ def test_layers_share_box_and_font(editor: Page):
     assert diff == []
 
 
+def test_code_font_size(editor: Page):
+    root = editor.evaluate(
+        "parseFloat(getComputedStyle(document.documentElement).fontSize)"
+    )
+    size = f"{root * 0.8:g}px"
+    expect(editor.locator(TEXTAREA)).to_have_css("font-size", size)
+    expect(editor.locator(".sm-highlight")).to_have_css("font-size", size)
+
+
 @pytest.mark.parametrize("top,left", [(400, 120), (10**6, 10**6)])
 def test_scroll_sync(editor: Page, top: int, left: int):
-    set_code(editor, "\n".join(f"    node_{i} --> node_{i + 1}" * 3 for i in range(80)))
+    set_code(editor, "\n".join(f"    node_{i} --> node_{i + 1}" * 5 for i in range(80)))
     pos = editor.evaluate(
         """([top, left]) => new Promise(done => {
           const t = document.querySelector('.sm-code textarea');
