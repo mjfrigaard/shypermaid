@@ -51,11 +51,11 @@ The app ships its own copies of Mermaid and svg-pan-zoom, so it works without an
 
 | System | Installer |
 |---|---|
-| macOS (Apple silicon) | [`shypermaid-0.2.4-arm64.dmg`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.4/shypermaid-0.2.4-arm64.dmg) |
-| macOS (Intel) | [`shypermaid-0.2.4-x64.dmg`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.4/shypermaid-0.2.4-x64.dmg) |
-| Windows | [`shypermaid-Setup-0.2.4-x64.exe`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.4/shypermaid-Setup-0.2.4-x64.exe) |
-| Linux (any) | [`shypermaid-0.2.4-x86_64.AppImage`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.4/shypermaid-0.2.4-x86_64.AppImage) |
-| Linux (Debian, Ubuntu) | [`shypermaid_0.2.4_amd64.deb`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.4/shypermaid_0.2.4_amd64.deb) |
+| macOS (Apple silicon) | [`shypermaid-0.2.5-arm64.dmg`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.5/shypermaid-0.2.5-arm64.dmg) |
+| macOS (Intel) | [`shypermaid-0.2.5-x64.dmg`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.5/shypermaid-0.2.5-x64.dmg) |
+| Windows | [`shypermaid-Setup-0.2.5-x64.exe`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.5/shypermaid-Setup-0.2.5-x64.exe) |
+| Linux (any) | [`shypermaid-0.2.5-x86_64.AppImage`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.5/shypermaid-0.2.5-x86_64.AppImage) |
+| Linux (Debian, Ubuntu) | [`shypermaid_0.2.5_amd64.deb`](https://github.com/mjfrigaard/shypermaid/releases/download/v0.2.5/shypermaid_0.2.5_amd64.deb) |
 
 The installers are not signed, so your system warns you the first time you open each new version:
 
