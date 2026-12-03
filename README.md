@@ -8,6 +8,7 @@ A Shiny for Python (Core) app-package that renders Mermaid diagrams. Write Merma
 
 - Code editor with Mermaid syntax highlighting in a collapsible sidebar, with an Auto-Update switch and a Render button
 - Tab inserts spaces in the editor; press Escape, then Tab, to move focus out
+- A− and A+ buttons change the code font size, and the app remembers it
 - Theme (default, neutral, dark, forest, base), look (classic, hand drawn), layout (Dagre, ELK), and direction (as written, TD, BT, LR, RL) menus
 - Pan and zoom, 1:1, fit to screen, fullscreen, and SVG or PNG download
 - Parse errors show on the canvas while the last good diagram stays in place

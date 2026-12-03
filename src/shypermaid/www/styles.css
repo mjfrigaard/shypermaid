@@ -14,8 +14,9 @@
 }
 .sm-editor-header {
   display: flex;
+  flex-wrap: wrap; /* narrow sidebars move Docs to a second row */
   align-items: center;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
   padding: 0.6rem 3rem 0.6rem 1rem; /* room for the sidebar toggle */
   background: var(--sm-panel);
   color: var(--sm-ink);
@@ -33,6 +34,16 @@
 .sm-docs {
   color: var(--sm-ink);
   text-decoration: none;
+}
+.sm-font-btn {
+  padding: 0 0.3rem;
+  border: 0;
+  background: none;
+  color: var(--sm-ink);
+  white-space: nowrap;
+}
+.sm-font-btn + .sm-font-btn {
+  margin-left: -0.75rem;
 }
 /* Code pane: a highlighted <pre> behind a textarea with transparent text */
 .sm-code {
@@ -53,7 +64,7 @@
   padding: 0.75rem 1rem;
   border: 0;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.8rem;
+  font-size: var(--sm-code-size, 0.8rem);
   line-height: 1.5;
   letter-spacing: 0;
   white-space: pre;

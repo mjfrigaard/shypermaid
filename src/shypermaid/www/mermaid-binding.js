@@ -231,6 +231,34 @@
     true
   );
 
+  // A- and A+ change the code font size (0.6rem to 1.4rem) and save it.
+  var FONT_KEY = "shypermaid-code-size";
+
+  function setCodeSize(rem) {
+    rem = Math.min(1.4, Math.max(0.6, Math.round(rem * 10) / 10));
+    document.documentElement.style.setProperty("--sm-code-size", rem + "rem");
+    return rem;
+  }
+
+  function savedCodeSize() {
+    try {
+      return parseFloat(localStorage.getItem(FONT_KEY)) || 0.8;
+    } catch (err) {
+      return 0.8;
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-sm-font]");
+    if (!btn) return;
+    codeSize = setCodeSize(codeSize + 0.1 * Number(btn.dataset.smFont));
+    try {
+      localStorage.setItem(FONT_KEY, String(codeSize));
+    } catch (err) {}
+  });
+
+  var codeSize = setCodeSize(savedCodeSize());
+
   // Tab inserts spaces in the editor instead of moving focus. Escape
   // releases the editor: the next Tab (or Shift+Tab) moves focus as usual.
   var released = null;

@@ -141,3 +141,26 @@ def test_scroll_sync(editor: Page, top: int, left: int):
     )
     assert pos[0] > 0 and pos[1] > 0
     assert pos[:2] == pos[2:]
+
+
+def code_sizes(page: Page) -> tuple[float, float]:
+    return page.evaluate(
+        """() => [document.querySelector('.sm-code textarea'),
+                 document.querySelector('.sm-highlight')]
+             .map(el => parseFloat(getComputedStyle(el).fontSize))"""
+    )
+
+
+def test_code_font_buttons(editor: Page):
+    start, layer = code_sizes(editor)
+    assert start == layer
+    editor.get_by_role("button", name="Larger code font").click()
+    bigger, layer = code_sizes(editor)
+    assert bigger > start and bigger == layer
+    editor.get_by_role("button", name="Smaller code font").click()
+    editor.get_by_role("button", name="Smaller code font").click()
+    smaller, layer = code_sizes(editor)
+    assert smaller < start and smaller == layer
+    editor.reload()
+    editor.wait_for_selector(".sm-stage svg")
+    assert code_sizes(editor) == [smaller, smaller]

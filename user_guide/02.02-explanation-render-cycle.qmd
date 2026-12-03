@@ -93,6 +93,7 @@ Some actions never reach Python. The tool buttons, the Tab key in the editor, an
 
 * Tool buttons: each button carries `data-sm-action` and `data-sm-target` attributes, and one click listener on the page reads them.
 * Tab key: inserts four spaces in the editor instead of moving focus. Press Escape, then Tab or Shift+Tab, to leave the editor.
+* Code font size: A− and A+ set the `--sm-code-size` CSS variable (0.6rem to 1.4rem) that the text area and the highlight layer share, and save it in `localStorage`.
 * Highlighting: each edit recolors a `<pre>` that sits behind the text area. The text area's own text is transparent, so Shiny still reads a plain `<textarea>`.
 * Resizing: a `ResizeObserver` refits the diagram when the sidebar opens or closes.
 * PNG download: draws the saved SVG on a canvas from a `data:` URL. A `blob:` URL would taint the canvas, because the HTML labels sit in `foreignObject` elements.
