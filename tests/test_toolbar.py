@@ -37,3 +37,19 @@ def test_toolbar_menus_fit(page: Page, app, size):
         box = select.bounding_box()
         assert box["x"] >= stage["x"], f"{menu} spills left at {size}"
         assert not overlaps(box, rail), f"{menu} covers the tool rail at {size}"
+
+
+@pytest.mark.parametrize(
+    "size", [{"width": 1400, "height": 780}, {"width": 1024, "height": 650}]
+)
+def test_editor_header_is_one_row(page: Page, app, size):
+    page.set_viewport_size(size)
+    page.goto(app.url)
+    page.wait_for_selector(".sm-stage svg")
+    rows = page.evaluate(
+        """() => [...document.querySelectorAll('.sm-editor-header > *')]
+             .filter(el => el.offsetWidth)
+             .map(el => el.getBoundingClientRect())
+             .map(r => Math.round((r.top + r.bottom) / 2))"""
+    )
+    assert max(rows) - min(rows) <= 2, rows

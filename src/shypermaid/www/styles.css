@@ -25,6 +25,9 @@
 .sm-editor-header .form-check {
   margin: 0;
 }
+.sm-editor .sm-editor-header .shiny-input-container.form-group {
+  width: auto; /* beats bslib sidebar width: 100%, which wraps the header */
+}
 .sm-title {
   font-weight: 600;
   font-size: 1.1rem;
@@ -42,8 +45,8 @@
   color: var(--sm-ink);
   white-space: nowrap;
 }
-.sm-font-btn + .sm-font-btn {
-  margin-left: -0.75rem;
+.sm-font {
+  white-space: nowrap; /* A- and A+ wrap together */
 }
 /* Code pane: a highlighted <pre> behind a textarea with transparent text */
 .sm-code {
