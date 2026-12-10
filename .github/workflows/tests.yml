@@ -1,0 +1,33 @@
+# .github/workflows/tests.yml
+# Runs the unit and module tests with coverage, then the Playwright
+# end-to-end tests, on every push and pull request. Drop the last two
+# steps when the package has no e2e tests (pytest exits 5 when it
+# collects nothing).
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2   # setup-uv has no floating major tag after v7; pin the release
+        with:
+          python-version: "3.12"
+
+      - name: Install the package and test tools
+        run: uv sync --locked --all-groups
+
+      - name: Unit and module tests with coverage
+        run: uv run pytest -m "not e2e" --cov --cov-branch --cov-report=term-missing
+
+      - name: Install Playwright's browser
+        run: uv run playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: uv run pytest -m e2e
